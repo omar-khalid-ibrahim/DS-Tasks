@@ -1,0 +1,70 @@
+class BinarySearchTree {
+    Node root;
+
+    // =========================
+    // INSERT
+    // =========================
+    public Node insert(Node root, int value) {
+        if (root == null)
+            return new Node(value);
+
+        if (value < root.data)
+            root.left = insert(root.left, value);
+        else if (value > root.data)
+            root.right = insert(root.right, value);
+
+        return root;
+    }
+
+    // =========================
+    // DELETE
+    // =========================
+    public Node delete(Node root, int key) {
+        if (root == null)
+            return root;
+
+        // CASE 1: search for the node
+        if (key < root.data)
+            root.left = delete(root.left, key);
+        else if (key > root.data)
+            root.right = delete(root.right, key);
+
+        else {
+            //  CASE 2: Node with one child or no child
+            if (root.left == null)
+                return root.right;
+            else if (root.right == null)
+                return root.left;
+
+            //  CASE 3: Node with two children
+            root.data = minValue(root.right); // replace with inorder successor
+
+            root.right = delete(root.right, root.data);
+        }
+
+        return root;
+    }
+
+    // =========================
+    // FIND MIN VALUE
+    // =========================
+    int minValue(Node root) {
+        int min = root.data;
+        while (root.left != null) {
+            root = root.left;
+            min = root.data;
+        }
+        return min;
+    }
+
+    // =========================
+    // INORDER TRAVERSAL
+    // =========================
+    public void inorder(Node root) {
+        if (root != null) {
+            inorder(root.left);
+            System.out.print(root.data + " ");
+            inorder(root.right);
+        }
+    }
+}
