@@ -1,9 +1,6 @@
 class BinarySearchTree {
     Node root;
 
-    // =========================
-    // INSERT
-    // =========================
     public Node insert(Node root, int value) {
         if (root == null)
             return new Node(value);
@@ -16,9 +13,6 @@ class BinarySearchTree {
         return root;
     }
 
-    // =========================
-    // DELETE
-    // =========================
     public Node delete(Node root, int key) {
         if (root == null)
             return root;
@@ -45,9 +39,6 @@ class BinarySearchTree {
         return root;
     }
 
-    // =========================
-    // FIND MIN VALUE
-    // =========================
     int minValue(Node root) {
         int min = root.data;
         while (root.left != null) {
@@ -57,9 +48,6 @@ class BinarySearchTree {
         return min;
     }
 
-    // =========================
-    // INORDER TRAVERSAL
-    // =========================
     public void inorder(Node root) {
         if (root != null) {
             inorder(root.left);
